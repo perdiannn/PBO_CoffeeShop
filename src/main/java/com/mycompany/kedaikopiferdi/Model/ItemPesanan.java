@@ -15,7 +15,15 @@ public class ItemPesanan {
     private String catatan; // contoh catatan: "less sugar", "extra shot"
 
     // Constructor 
+    // Menambahkan Exception Handling untuk validasi constructor
     public ItemPesanan(Menu menu, int jumlah, String catatan) {
+        if (menu == null) {
+            throw new IllegalArgumentException("Menu tidak boleh kosong!");
+        }
+        if (jumlah <= 0) {
+            throw new IllegalArgumentException("Jumlah item harus lebih dari 0!");
+        }
+        
         this.menu = menu;
         this.jumlah = jumlah;
         this.catatan = catatan;

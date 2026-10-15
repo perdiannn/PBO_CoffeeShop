@@ -44,7 +44,9 @@ public class Staff {
         return role;
     }
 
-    // ===== Method =====
+    // Method
+    // Staff hanya memakai keduanya sebagai paramater 
+    // method (terimaPesanan(), buatPesanan()). terjadi relasi antar objek Dependency
     public void terimaPesanan(Pesanan pesanan) {
         System.out.println(nama + " (" + role + ") menerima pesanan " + pesanan.getIdPesanan());
     }

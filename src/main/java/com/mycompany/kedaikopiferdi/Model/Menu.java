@@ -48,12 +48,11 @@ public abstract class Menu {
     }
 
     public void setHarga(double harga) {
-        if (harga < 0) {
-            System.out.println("Harga tidak boleh bernilai negatif! Harga diset ke 0.");
-            this.harga = 0;
-        } else {
-            this.harga = harga;
+        if (harga <= 0) {
+            throw new IllegalArgumentException("Harga harus lebih dari 0!");
+            // System.out.println("Harga tidak boleh bernilai negatif! Harga diset ke 0.");
         }
+        this.harga = harga;
     }
 
     public String getKategori() {

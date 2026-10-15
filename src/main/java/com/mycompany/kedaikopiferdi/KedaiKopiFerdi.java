@@ -48,22 +48,11 @@ public class KedaiKopiFerdi {
         System.out.println("Suhu: Dingin");
         System.out.println("-----------------------------");
         
-        Minuman mochaccino = new Minuman("M004", "Mochaccino", 22000,
-                "Perpaduan espresso, susu lembut, dan cokelat yang menghasilkan rasa kopi yang creamy, manis, dan nikmat.", 
-                "Large", "Dingin");
+        Minuman airmineral = new Minuman("M005", "Air Mineral", 10000,
+                "Air Mineral", "Normal", "Dingin");
         System.out.println("Menu berhasil ditambahkan:");
-        System.out.println("Nama: Mochaccino");
-        System.out.println("Harga: Rp22.000");
-        System.out.println("Ukuran: Extra Large");
-        System.out.println("Suhu: Dingin");
-        System.out.println("-----------------------------");
-        
-        Minuman butterscotch = new Minuman("M005", "Butterscotch", 25000,
-                "perpaduan manis dan gurih dengan cita rasa karamel yang lembut, menghadirkan sensasi creamy dan aroma butter yang khas", 
-                "Large", "Dingin");
-        System.out.println("Menu berhasil ditambahkan:");
-        System.out.println("Nama: Butterscotch");
-        System.out.println("Harga: Rp25.000");
+        System.out.println("Nama: Air Mineral");
+        System.out.println("Harga: Rp10.000");
         System.out.println("Ukuran: Normal");
         System.out.println("Suhu: Dingin");
         System.out.println("-----------------------------");
@@ -84,14 +73,6 @@ public class KedaiKopiFerdi {
         System.out.println("Deskripsi: Nasi goreng gurih dengan bumbu khas, potongan ayam empuk, dan telur yang berpadu sempurna.");
         System.out.println("--------------------------------------------");
         
-        Makanan nasibeefyakiniku = new Makanan("F003", "Nasi Beef Yakiniku", 33000,
-                "Beef lembut, saus yakiniku yang manis-gurih, dan nasi hangat dalam satu porsi yang bikin susah berhenti makan.");
-        System.out.println("Menu berhasil ditambahkan:");
-        System.out.println("Nama: Nasi Beef Yakiniku");
-        System.out.println("Harga: Rp33.000");
-        System.out.println("Deskripsi: Beef lembut, saus yakiniku yang manis-gurih, dan nasi hangat dalam satu porsi yang bikin susah berhenti makan.");
-        System.out.println("--------------------------------------------");
-        
         Makanan nasiayamkatsu = new Makanan("F004", "Nasi Ayam Katsu", 29000,
                 "Nasi hangat yang disajikan dengan ayam katsu renyah, berbalut tepung crispy, dengan cita rasa gurih dan lezat.");
         System.out.println("Menu berhasil ditambahkan:");
@@ -108,11 +89,11 @@ public class KedaiKopiFerdi {
         System.out.println("Deskripsi: Potongan ayam yang dibumbui khas, dilapisi tepung renyah, lalu digoreng hingga keemasan dengan tekstur crispy di luar dan juicy di dalam.");
         System.out.println("--------------------------------------------");
         
-        Snack mixplatter = new Snack("S001", "Mix Platter", 35000,
+        Snack mixplatter = new Snack("S001", "Mix Platter", 32000,
                 "Beragam camilan lezat dalam satu sajian! Perpaduan rasa gurih, renyah, dan nikmat yang pas untuk menemani waktu santai dan berbagi bersama orang terdekat.");
         System.out.println("Menu berhasil ditambahkan:");
         System.out.println("Nama: Mix Platter");
-        System.out.println("Harga: Rp35.000");
+        System.out.println("Harga: Rp32.000");
         System.out.println("Deskripsi: Beragam camilan lezat dalam satu sajian! Perpaduan rasa gurih, renyah, dan nikmat yang pas untuk menemani waktu santai dan berbagi bersama orang terdekat.");
         System.out.println("--------------------------------------------");
         
@@ -137,7 +118,7 @@ public class KedaiKopiFerdi {
         // 2. Instantiation object Staff 
         System.out.println("===== DATA STAFF =====");
 
-        Staff kasir1 = new Staff("ST001", "Mavelyne", "Pagi", "Kasir");
+        Staff kasir1 = new Staff("ST001", "Mavelyn", "Pagi", "Kasir");
         System.out.println("Staff 1 berhasil ditambahkan");
         System.out.println("ID      : ST001");
         System.out.println("Nama    : Mavelyn");
@@ -177,7 +158,7 @@ public class KedaiKopiFerdi {
         System.out.println("Jabatan : Kasir");
         System.out.println("------------------------------");
         
-        System.out.println("\nTotal Staff Kasir: 5 staff");
+        System.out.println("\nTotal Staff: 5 staff");
         System.out.println("=================================");
 
         // 3. Instantiation object Pelanggan 
@@ -208,7 +189,7 @@ public class KedaiKopiFerdi {
         System.out.println("Pelanggan berhasil terdaftar:");
         System.out.println("ID      : C004");
         System.out.println("Nama    : Florinda");
-        System.out.println("Email   : florin17=9@gmail.com");
+        System.out.println("Email   : florin19@gmail.com");
         System.out.println("------------------------------");
         
         Pelanggan pelanggan5 = new Pelanggan("C005", "Usman", "usman20@gmail.com");
@@ -235,29 +216,25 @@ public class KedaiKopiFerdi {
         );
         
         System.out.println("\nPesanan OR001 Berhasil dibuat");
-        System.out.println("Status Pesanan: Menunggu");
+        System.out.println("Status Pesanan: Diproses");
         System.out.println("---------------------------------");
 
         // 5. Instantiation object ItemPesanan lalu ditambahkan ke Pesanan 
         System.out.println("===== MENAMBAHKAN ITEM PESANAN =====");
         pesanan1.tambahItem(new ItemPesanan(latte, 2, "extra shot"));
-        System.out.println(" 2x Kopi Susu Gula Aren ditambahkan");
+        System.out.println(" 2x Latte ditambahkan");
         System.out.println(" Catatan: extra shot");
         
-        pesanan1.tambahItem(new ItemPesanan(cappuccino, 1, "less sugar"));
-        System.out.println(" 1x Cappuccino ditambahkan");
-        System.out.println(" Catatan: less sugar");
+        pesanan1.tambahItem(new ItemPesanan(airmineral, 2, ""));
+        System.out.println(" 2x Air Mineral ditambahkan");
         
-        pesanan1.tambahItem(new ItemPesanan(americano, 1, ""));
-        System.out.println(" 1x Americano ditambahkan");
-        
-        pesanan1.tambahItem(new ItemPesanan(sandwich, 2, ""));
-        System.out.println(" 2x Sandwich Telur ditambahkan");
+        pesanan1.tambahItem(new ItemPesanan(sandwich, 1, ""));
+        System.out.println(" 1x Sandwich Telur ditambahkan");
         
         pesanan1.tambahItem(new ItemPesanan(pisangGoreng, 2, ""));
         System.out.println(" 2x Pisang Goreng Coklat ditambahkan");
         
-        System.out.println("\nTotal jenis item: 5 item");
+        System.out.println("\nTotal jenis item: 4 item");
         System.out.println("Pesanan diproses");
         System.out.println("================================================");
 
@@ -284,7 +261,7 @@ public class KedaiKopiFerdi {
         Payable pembayaran = new PembayaranTunai(
                 "P001", 
                 pesanan1, 
-                100000
+                91000
         );
         pembayaran.prosesPembayaran(pesanan1.hitungTotal());
         
@@ -307,7 +284,7 @@ public class KedaiKopiFerdi {
         System.out.println("\n===== PESANAN KEDUA =====");
         
         System.out.println("Pelanggan       : Zavyn");
-        System.out.println("ID Pelanggan    : OR002");
+        System.out.println("ID Pesanan      : OR002");
         System.out.println("Tanggal Pesanan : 2026-07-29");
         
         Pesanan pesanan2 = pelanggan2.buatPesanan(
@@ -330,10 +307,10 @@ public class KedaiKopiFerdi {
                 "QR162783"
         );
         
-        System.out.println("ID Pembayaran   : P002");
-        System.out.println("Metode          : QRIS");
-        System.out.println("Kode QR         : QR162783");
-        System.out.println("Total Tagihan   : Rp" + pesanan2.hitungTotal());
+        System.out.println("ID Pembayaran: P002");
+        System.out.println("Metode       : QRIS");
+        System.out.println("Kode QR      : QR162783");
+        System.out.println("Total Tagihan: Rp" + pesanan2.hitungTotal());
         
         pembayaran2.prosesPembayaran(pesanan2.hitungTotal());
         pembayaran2.cetakStruk();
@@ -372,7 +349,7 @@ public class KedaiKopiFerdi {
         cappuccino.setHarga(22000);
         System.out.println("Harga setelah diubah (valid): Rp" + cappuccino.getHarga());
         
-        // Mengembalikan harga latte e harga normal
+        // Mengembalikan harga latte
         latte.setHarga(18000);
         System.out.println("Harga Latte dikembalikan menjadi: Rp" + latte.getHarga());
 
@@ -381,7 +358,7 @@ public class KedaiKopiFerdi {
         // System.out.println("Harga setelah percobaan invalid: Rp" + latte.getHarga());
         System.out.println("======================================");
         
-        // 10. Demo Konsep Inheritance dan Method Overloading dan Overriding
+        // 10. Konsep Inheritance dan Method Overloading dan Overriding
         // Object dari subclass Minuman, Makanan, dan Snack
         // disimpan dalam array bertipe parent class Menu
         // Konsep Polymorphism dan Abstaction
@@ -399,20 +376,13 @@ public class KedaiKopiFerdi {
         System.out.println("======================================");
         
         // Overloading hitungHarga()
-        
         // Tanpa Parameter
         System.out.println(
             "Harga 1 Latte: Rp" + latte.hitungHarga()
         );
-        
-        System.out.println(
-            "Harga 3 Mochaccino: Rp" + mochaccino.hitungHarga(3)
-        );
-        
         System.out.println("======================================");
         
         // Overloading tambahItem()
-        
         Pesanan pesanan3 = pelanggan1.buatPesanan(
             "OR003", "2026-09-06"
         );
@@ -421,12 +391,10 @@ public class KedaiKopiFerdi {
         pesanan3.tambahItem(
             new ItemPesanan(cappuccino, 1, "less sugar")
         );
-        
         // Versi 2: tambahItem(Menu, int)
         pesanan3.tambahItem(
             sandwich, 2
         );
-        
         // Versi 3: tambahItem(Menu, int, String)
         pesanan3.tambahItem(
             pisangGoreng, 2, "tanpa coklat"
@@ -435,5 +403,50 @@ public class KedaiKopiFerdi {
         System.out.println("\nDetail Pesanan OR003:");
         pesanan3.cetakDetail();
         System.out.println("=================================================");
+    
+        // 11. Exception Handling (try-catch-finally)
+        // Skenario 1: jumlah item tidak valid (IllegalArgumentException)
+        try {
+            // Mencoba menambah item dengan jumlah -2 
+            // maka akan melempar pesan yang dikirim dari class ItemPesanan
+            Pesanan pesananTest = pelanggan3.buatPesanan("OR004", "2026-09-07");
+            pesananTest.tambahItem(new ItemPesanan(nasigorengayam, -2, ""));
+            System.out.println("Item berhasil ditambahkan.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Coba Lagi: " + e.getMessage());
+        } finally {
+            System.out.println("Skenario 1 selesai.\n");
+        }
+
+        // Skenario 2: pembayaran untuk pesanan kosong (IllegalStateException)
+        try {
+            // Mencoba membayar pesanan yang masih kosong
+            // maka akan melempar pesan yang dikirim dari class Pembayaran
+            Pesanan pesananKosong = pelanggan4.buatPesanan("OR005", "2026-09-08");
+            Payable bayarKosong = new PembayaranTunai("P003", pesananKosong, 50000);
+            bayarKosong.prosesPembayaran(pesananKosong.hitungTotal());
+        } catch (IllegalStateException e) {
+            System.out.println("Coba Lagi: " + e.getMessage());
+        } finally {
+            System.out.println("Skenario 2 selesai.\n");
+        }
+        
+        
+        String[] inputHarga = {"18000", "-5000"};
+
+        for (String input : inputHarga) {
+            try {
+                System.out.println("Input harga: \"" + input + "\"");
+                double hargaBaru = Double.parseDouble(input.trim());
+                latte.setHarga(hargaBaru);
+                System.out.println("Berhasil! Harga Latte diubah menjadi: Rp" + latte.getHarga());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Coba Lagi: " + e.getMessage());
+            // Kembalikan harga Latte ke harga normal
+            } finally {
+                System.out.println("Harga Latte saat ini: Rp" + latte.getHarga());
+                System.out.println("-------------------------------");
+            }
+        }
     }
 }

@@ -57,7 +57,10 @@ public class Pesanan {
         this.status = status;
     }
 
-    // Method Overloading: Menerimam Object ItemPesanan
+    // Method Overloading: Menerima Object ItemPesanan
+    // Relasi antar objek dari Pesanan ke ItemPesanan (Composition)
+    // karena Pesanan punya List<ItemPesanan> dan 
+    // membuat ItemPesanan sendiri lewat tambahItem(menu, jumlah). Item tidak berdiri sendiri tanpa pesanan
     public void tambahItem(ItemPesanan item) {
         daftarItemPesanan.add(item);
     }
@@ -79,6 +82,7 @@ public class Pesanan {
     /**
      * Menghitung total harga seluruh item dalam pesanan.
      */
+    // Pesanan menyimpan data pelanggan terjadi relasi antar objek (Association)
     public double hitungTotal() {
         double total = 0;
         for (ItemPesanan item : daftarItemPesanan) {

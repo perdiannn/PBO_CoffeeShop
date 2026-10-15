@@ -75,6 +75,7 @@ public class Pelanggan {
         return pesananBaru;
     }
 
+    // Pelanggan menyimpan List<Pesanan> (riwayat) terjadi relasi antar objek (Association)
     public void lihatRiwayat() {
         System.out.println("=== Riwayat Pesanan " + nama + " ===");
         if (riwayatPesanan.isEmpty()) {

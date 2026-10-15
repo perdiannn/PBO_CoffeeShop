@@ -22,7 +22,12 @@ public abstract class Pembayaran implements Payable {
     private String metode;
 
     // Constructor
+    // Menambahkan Exceotion Handling untuk validasi pesanan kosong
     public Pembayaran(String idPembayaran, Pesanan pesanan, String metode) {
+        if (pesanan.getDaftarItemPesanan().isEmpty()) {
+            throw new IllegalStateException("Pesanan masih kosong, pembayaran tidak bisa diproses!");
+        }
+        
         this.idPembayaran = idPembayaran;
         this.pesanan = pesanan;
         this.totalBayar = pesanan.hitungTotal();
