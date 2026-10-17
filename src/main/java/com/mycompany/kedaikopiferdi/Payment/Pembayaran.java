@@ -2,13 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.kedaikopiferdi.payment;
+package com.mycompany.kedaikopiferdi.Payment;
 
 /**
  *
  * @author ASUS
  */
-import com.mycompany.kedaikopiferdi.model.Pesanan;
+import com.mycompany.kedaikopiferdi.Model.Pesanan;
+import com.mycompany.kedaikopiferdi.Model.Menu;
 
 /*
  * Abstract class Pembayaran
@@ -58,7 +59,7 @@ public abstract class Pembayaran implements Payable {
         System.out.println("ID Pembayaran : " + idPembayaran);
         System.out.println("ID Pesanan    : " + pesanan.getIdPesanan());
         System.out.println("Metode        : " + metode);
-        System.out.println("Total Bayar   : Rp" + totalBayar);
+        System.out.println("Total Bayar   : " + Menu.formatRupiah(totalBayar));
     }
 
     // prosesPembayaran() sengaja tidak diimplementasikan di sini,

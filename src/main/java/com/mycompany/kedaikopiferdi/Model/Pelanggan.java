@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.kedaikopiferdi.model;
+package com.mycompany.kedaikopiferdi.Model;
 
 /**
  *
@@ -85,7 +85,7 @@ public class Pelanggan {
         for (Pesanan p : riwayatPesanan) {
             System.out.println(p.getIdPesanan() + " | " + p.getTanggal()
                     + " | Status: " + p.getStatus()
-                    + " | Total: Rp" + p.hitungTotal());
+                    + " | Total: " + Menu.formatRupiah(p.hitungTotal()));
         }
     }
 }

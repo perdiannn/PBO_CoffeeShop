@@ -2,7 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.kedaikopiferdi.model;
+package com.mycompany.kedaikopiferdi.Model;
+import java.util.Locale;
 
 /**
  *
@@ -85,5 +86,10 @@ public abstract class Menu {
     // Overloading, nama method sama, tetapi memiliki parameter berbeda
     public double hitungHarga(int jumlah) {
         return hitungHarga() * jumlah;
+    }
+    
+        // Method bantu format rupiah, dipakai oleh class lain lewat Menu.formatRupiah(...)
+    public static String formatRupiah(double angka) {
+        return String.format(Locale.forLanguageTag("id-ID"), "Rp%,.0f", angka);
     }
 }

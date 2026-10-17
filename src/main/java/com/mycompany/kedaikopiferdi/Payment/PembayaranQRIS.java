@@ -2,13 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.kedaikopiferdi.payment;
+package com.mycompany.kedaikopiferdi.Payment;
 
 /**
  *
  * @author ASUS
  */
-import com.mycompany.kedaikopiferdi.model.Pesanan;
+import com.mycompany.kedaikopiferdi.Model.Pesanan;
+import com.mycompany.kedaikopiferdi.Model.Menu;
 
 /**
  * Class PembayaranQRIS
@@ -29,7 +30,7 @@ public class PembayaranQRIS extends Pembayaran {
     @Override
     public boolean prosesPembayaran(double jumlahBayar) {
         System.out.println("Memverifikasi pembayaran QRIS dengan referensi: " + kodeReferensi);
-        System.out.println("Pembayaran QRIS berhasil sebesar Rp" + jumlahBayar);
+        System.out.println("Pembayaran QRIS berhasil sebesar " + Menu.formatRupiah(jumlahBayar));
         return true;
     }
 }
