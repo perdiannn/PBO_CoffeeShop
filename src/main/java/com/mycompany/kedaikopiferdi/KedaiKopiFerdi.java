@@ -11,7 +11,15 @@ import com.mycompany.kedaikopiferdi.Payment.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 /**
  * Main class - KedaiKopiFerdi
  * Berisi instantiation object dari seluruh class yang sudah dibuat.
@@ -240,7 +248,7 @@ public class KedaiKopiFerdi {
 
         // Overloading tambahItem()
         // tambahItem() dengan 3 versi parameter
-        Pesanan pesanan3 = pelanggan1.buatPesanan("OR003", "2026-09-06");
+        Pesanan pesanan3 = pelanggan3.buatPesanan("OR003", "2026-09-06");
 
         // Versi 1: tambahItem(ItemPesanan)
         pesanan3.tambahItem(new ItemPesanan(cappuccino, 1, "less sugar"));
@@ -257,7 +265,7 @@ public class KedaiKopiFerdi {
 
         // Skenario 1: jumlah item tidak valid (IllegalArgumentException)
         try {
-            Pesanan pesananTest = pelanggan3.buatPesanan("OR004", "2026-09-07");
+            Pesanan pesananTest = pelanggan4.buatPesanan("OR004", "2026-09-07");
             pesananTest.tambahItem(new ItemPesanan(nasigorengayam, -2, ""));
             System.out.println("Hasil : item berhasil ditambahkan");
         } catch (IllegalArgumentException e) {
@@ -372,6 +380,88 @@ public class KedaiKopiFerdi {
         System.out.println("\nTotal porsi terjual per menu:");
         for (Map.Entry<String, Integer> entry : terjual.entrySet()) {
             System.out.println(" " + entry.getKey() + " : " + entry.getValue() + " porsi");
+        }
+        garis();
+        
+        // 13. File I/O, Stream, Serialization & Deserialization
+        ArrayList<Pesanan> dataPesanan = new ArrayList<>();
+        dataPesanan.add(pesanan1);
+        dataPesanan.add(pesanan2);
+        dataPesanan.add(pesanan3);
+
+        // ---------- A. File I/O dengan Character Stream (file teks) ----------
+        judul("FILE I/O: MENULIS FILE TEKS");
+        String fileLaporan = "laporan_pesanan.txt";
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileLaporan))) {
+            writer.write("LAPORAN PESANAN KEDAI KOPI FERDI");
+            writer.newLine();
+            writer.write("==================================");
+            writer.newLine();
+            for (Pesanan ps : dataPesanan) {
+                writer.write(ps.getIdPesanan() + " | " + ps.getPelanggan().getNama()
+                        + " | " + ps.getTanggal() + " | " + ps.getStatus()
+                        + " | " + formatRupiah(ps.hitungTotal()));
+                writer.newLine();
+            }
+            System.out.println("Laporan berhasil ditulis ke file: " + fileLaporan);
+        } catch (IOException e) {
+            System.out.println("Gagal menulis file: " + e.getMessage());
+        }
+
+        judul("FILE I/O: MEMBACA FILE TEKS");
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileLaporan))) {
+            String baris;
+            while ((baris = reader.readLine()) != null) {
+                System.out.println(" " + baris);
+            }
+        } catch (IOException e) {
+            System.out.println("Gagal membaca file: " + e.getMessage());
+        }
+
+        // Skenario error: membaca file yang tidak ada
+        System.out.println("\nMencoba membaca file yang tidak ada:");
+        try (BufferedReader reader = new BufferedReader(new FileReader("file_tidak_ada.txt"))) {
+            System.out.println(reader.readLine());
+        } catch (IOException e) {
+            System.out.println("Hasil : DITOLAK -> file tidak ditemukan");
+        } finally {
+            garis();
+        }
+
+        // ---------- B. Serialization dengan Byte Stream (file biner) ----------
+        judul("SERIALIZATION: MENYIMPAN OBJEK KE FILE");
+        String fileData = "data_pesanan.ser";
+
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileData))) {
+            out.writeObject(dataPesanan);
+            System.out.println("Berhasil menyimpan " + dataPesanan.size()
+                    + " objek Pesanan ke file: " + fileData);
+        } catch (IOException e) {
+            System.out.println("Gagal menyimpan objek: " + e.getMessage());
+        }
+
+        // ---------- C. Deserialization: objek dibaca kembali dari file ----------
+        judul("DESERIALIZATION: MEMBACA OBJEK DARI FILE");
+
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileData))) {
+            @SuppressWarnings("unchecked")
+            ArrayList<Pesanan> pesananPulih = (ArrayList<Pesanan>) in.readObject();
+
+            System.out.println("Berhasil memuat " + pesananPulih.size() + " objek Pesanan dari file\n");
+            for (Pesanan ps : pesananPulih) {
+                System.out.println(ps.getIdPesanan() + " | " + ps.getPelanggan().getNama()
+                        + " | " + ps.getDaftarItemPesanan().size() + " item"
+                        + " | " + formatRupiah(ps.hitungTotal()));
+            }
+
+            // Objek hasil baca adalah SALINAN baru, bukan objek yang sama
+            System.out.println("\nObjek hasil baca sama dengan objek asli? "
+                    + (pesananPulih.get(0) == pesanan1));
+            System.out.println("Isi datanya sama?                        "
+                    + pesananPulih.get(0).getIdPesanan().equals(pesanan1.getIdPesanan()));
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Gagal memuat objek: " + e.getMessage());
         }
         garis();
     } // Method main()

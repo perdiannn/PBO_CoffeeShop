@@ -4,19 +4,19 @@
  */
 package com.mycompany.kedaikopiferdi.Model;
 
+// Menambahkan ArrayList pada class pesanan
+import java.util.ArrayList;
+import java.util.List;
+import java.io.Serializable;
 /**
  *
  * @author ASUS
  */
-
-// Menambahkan ArrayList pada class pesanan
-import java.util.ArrayList;
-import java.util.List;
-
 /*
  * Class Pesanan (Order)
  */
-public class Pesanan {
+public class Pesanan implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     // Field 
     private String idPesanan;

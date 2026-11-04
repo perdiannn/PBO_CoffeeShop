@@ -4,11 +4,13 @@
  */
 package com.mycompany.kedaikopiferdi.Model;
 
+import java.io.Serializable;
 /**
  *
  * @author ASUS
  */
-public class ItemPesanan {
+public class ItemPesanan implements Serializable {
+    private static final long serialVersionUID = 1L;
     // Field 
     private Menu menu;
     private int jumlah;

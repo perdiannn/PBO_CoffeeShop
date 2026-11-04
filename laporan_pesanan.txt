@@ -1,0 +1,5 @@
+LAPORAN PESANAN KEDAI KOPI FERDI
+==================================
+OR001 | Ferdi | 2026-07-27 | selesai | Rp112.000
+OR002 | Zavyn | 2026-07-29 | selesai | Rp44.000
+OR003 | Jezmavy | 2026-09-06 | diproses | Rp92.000
