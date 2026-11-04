@@ -5,9 +5,10 @@
 package com.mycompany.kedaikopiferdi;
 
 import com.mycompany.kedaikopiferdi.Model.*;
+import com.mycompany.kedaikopiferdi.Model.Menu;
 import com.mycompany.kedaikopiferdi.Payment.*;
 
-// Menambahkan Method Baru
+// Menambahkan Import 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,50 +21,94 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.time.LocalDate;
+
+// JavaFX
+import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
 /**
  * Main class - KedaiKopiFerdi
- * Berisi instantiation object dari seluruh class yang sudah dibuat.
+ * Berisi demo console (konsep OOP) dan tampilan GUI JavaFX.
  */
-public class KedaiKopiFerdi {
+public class KedaiKopiFerdi extends Application {
+
+    // Demo console dulu, lalu buka GUI
     public static void main(String[] args) {
+        demoConsole();
+        Application.launch(KedaiKopiFerdi.class, args);
+    }
+
+    public static void demoConsole() {
 
         System.out.println("==================================");
         System.out.println("  DAFTAR MENU KEDAI KOPI FERDI  ");
         System.out.println("==================================\n");
 
-        // 1. Instantiation object Menu (Minuman, Makanan, Snack) 
+        // 1. Instantiation object Menu (Minuman, Makanan, Snack)
         Minuman latte = new Minuman("M001", "Latte", 18000,
-                "Perpaduan espresso bold dengan susu creamy yang lembut, menciptakan latte dengan rasa seimbang, smooth, dan bikin ingin kembali lagi.", 
-                "Large", "Dingin");       
+                "Perpaduan espresso bold dengan susu creamy yang lembut, menciptakan latte dengan rasa seimbang, smooth, dan bikin ingin kembali lagi.",
+                "Large", "Dingin");
         Minuman cappuccino = new Minuman("M002", "Cappuccino", 22000,
-                "Espresso dengan foam susu lembut", "Normal", "Panas");      
+                "Espresso dengan foam susu lembut", "Normal", "Panas");
         Minuman americano = new Minuman("M003", "Americano", 15000,
-                "Espresso yang dipadukan dengan air panas, menghasilkan cita rasa kopi yang kuat dan khas.", 
-                "Large", "Dingin");      
+                "Espresso yang dipadukan dengan air panas, menghasilkan cita rasa kopi yang kuat dan khas.",
+                "Large", "Dingin");
         Minuman airmineral = new Minuman("M004", "Air Mineral", 10000,
-                "Air Mineral", "Normal", "Dingin");      
+                "Air Mineral", "Normal", "Dingin");
+        Minuman matchaLatte = new Minuman("M005", "Matcha Latte", 24000,
+                "Teh matcha dengan susu creamy", "Large", "Dingin");
+        Minuman chocolate = new Minuman("M006", "Chocolate", 20000,
+                "Minuman coklat hangat yang lezat", "Normal", "Panas");
+        Minuman montBlanc = new Minuman("M007", "Mont Blanc", 28000,
+                "Minuman kopi dengan perpaduan espresso dan cream chestnut yang lembut",
+                "Normal", "Dingin");
         Makanan sandwich = new Makanan("F001", "Sandwich Telur", 20000,
-                "Roti isi telur dan sayuran segar");      
+                "Roti isi telur dan sayuran segar");
         Makanan nasigorengayam = new Makanan("F002", "Nasi Goreng Ayam", 28000,
-                "Nasi goreng gurih dengan bumbu khas, potongan ayam empuk, dan telur yang berpadu sempurna.");   
+                "Nasi goreng gurih dengan bumbu khas, potongan ayam empuk, dan telur yang berpadu sempurna.");
         Makanan ayamkarage = new Makanan("F003", "Ayam Karage", 26000,
-                "Potongan ayam yang dibumbui khas, dilapisi tepung renyah, lalu digoreng hingga keemasan dengan tekstur crispy di luar dan juicy di dalam.");   
+                "Potongan ayam yang dibumbui khas, dilapisi tepung renyah, lalu digoreng hingga keemasan dengan tekstur crispy di luar dan juicy di dalam.");
+        Makanan chickenKatsu = new Makanan("F004", "Chicken Katsu", 30000,
+                "Ayam katsu dengan nasi dan saus");
         Snack mixplatter = new Snack("S001", "Mix Platter", 32000,
-                "Beragam camilan lezat dalam satu sajian! Perpaduan rasa gurih, renyah, dan nikmat yang pas untuk menemani waktu santai dan berbagi bersama orang terdekat.");    
+                "Beragam camilan lezat dalam satu sajian! Perpaduan rasa gurih, renyah, dan nikmat yang pas untuk menemani waktu santai dan berbagi bersama orang terdekat.");
         Snack cheesecake = new Snack("S002", "Cheese Cake", 28000,
                 "Cheesecake lembut dan creamy dengan cita rasa keju yang gurih, manis yang pas, dan tekstur lumer di mulut.");
         Snack pisangGoreng = new Snack("S003", "Pisang Goreng Coklat", 15000,
                 "Pisang goreng crispy dengan topping coklat");
-        
+        Snack frenchFries = new Snack("S004", "French Fries", 16000,
+                "Kentang goreng renyah dengan bumbu");
+
         // Tampilkan data menu dari objek (lewat getter)
         Menu[] semuaMenu = {
-            latte, cappuccino, americano, airmineral,
-            sandwich, nasigorengayam, ayamkarage,
-            mixplatter, cheesecake, pisangGoreng
+            latte, cappuccino, americano, airmineral, matchaLatte, chocolate, montBlanc, 
+            sandwich, nasigorengayam, ayamkarage, chickenKatsu,
+            mixplatter, cheesecake, pisangGoreng, frenchFries
         };
 
         for (Menu m : semuaMenu) {
             System.out.println("Menu berhasil ditambahkan:");
+            System.out.println("ID Menu   : " + m.getIdMenu());
             System.out.println("Nama      : " + m.getNamaMenu());
             System.out.println("Harga     : " + formatRupiah(m.getHarga()));
             if (m instanceof Minuman) {
@@ -78,14 +123,14 @@ public class KedaiKopiFerdi {
         System.out.println("Total menu berhasil dibuat: " + semuaMenu.length + " menu");
         System.out.println("------------------------------------------------------");
 
-        // 2. Instantiation object Staff 
+        // 2. Instantiation object Staff
         judul("DATA STAFF");
-        Staff kasir1 = new Staff("ST001", "Mavelyn", "Pagi", "Kasir"); 
-        Staff kasir2 = new Staff("ST002", "Mairyn", "Siang", "Kasir");      
-        Staff barista1 = new Staff("ST003", "Charles", "Malam", "Barista");    
-        Staff barista2 = new Staff("ST004", "Paulina", "Pagi", "Barista");    
+        Staff kasir1 = new Staff("ST001", "Mavelyn", "Pagi", "Kasir");
+        Staff kasir2 = new Staff("ST002", "Mairyn", "Siang", "Kasir");
+        Staff barista1 = new Staff("ST003", "Charles", "Malam", "Barista");
+        Staff barista2 = new Staff("ST004", "Paulina", "Pagi", "Barista");
         Staff kasir3 = new Staff("ST005", "Zara", "Siang", "Kasir");
-        
+
         Staff[] daftarStaff = {kasir1, kasir2, barista1, barista2, kasir3};
 
         int noStaff = 1;
@@ -101,14 +146,14 @@ public class KedaiKopiFerdi {
         System.out.println("Total Staff: " + daftarStaff.length + " staff");
         System.out.println("=================================");
 
-        // 3. Instantiation object Pelanggan 
+        // 3. Instantiation object Pelanggan
         judul("DATA PELANGGAN");
         Pelanggan pelanggan1 = new Pelanggan("C001", "Ferdi", "ferdi7@gmail.com");
         Pelanggan pelanggan2 = new Pelanggan("C002", "Zavyn", "zavyn12@gmail.com");
-        Pelanggan pelanggan3 = new Pelanggan("C003", "Jezmavy", "jezm17@gmail.com");      
-        Pelanggan pelanggan4 = new Pelanggan("C004", "Florinda", "florin19@gmail.com");      
+        Pelanggan pelanggan3 = new Pelanggan("C003", "Jezmavy", "jezm17@gmail.com");
+        Pelanggan pelanggan4 = new Pelanggan("C004", "Florinda", "florin19@gmail.com");
         Pelanggan pelanggan5 = new Pelanggan("C005", "Usman", "usman20@gmail.com");
-        
+
         Pelanggan[] daftarPelanggan = {
             pelanggan1, pelanggan2, pelanggan3, pelanggan4, pelanggan5
         };
@@ -197,7 +242,7 @@ public class KedaiKopiFerdi {
         System.out.println("    TERIMA KASIH TELAH BERKUNJUNG");
         System.out.println("          KEDAI KOPI FERDI");
         garis();
-        
+
         // 9. Simulasi Encapsulation: Getter, Setter Valid & Invalid
         judul("ENCAPSULATION: GETTER & SETTER");
 
@@ -246,8 +291,7 @@ public class KedaiKopiFerdi {
         System.out.println("hitungHarga()   -> 1 Latte : " + formatRupiah(latte.hitungHarga()));
         System.out.println("hitungHarga(3)  -> 3 Air Mineral : " + formatRupiah(airmineral.hitungHarga(3)));
 
-        // Overloading tambahItem()
-        // tambahItem() dengan 3 versi parameter
+        // Overloading tambahItem(): 3 versi parameter
         Pesanan pesanan3 = pelanggan3.buatPesanan("OR003", "2026-09-06");
 
         // Versi 1: tambahItem(ItemPesanan)
@@ -306,7 +350,7 @@ public class KedaiKopiFerdi {
                 garis();
             }
         }
-        
+
         // 12. Collection Framework: ArrayList & HashMap
         judul("COLLECTION: ARRAYLIST");
 
@@ -376,13 +420,13 @@ public class KedaiKopiFerdi {
             }
         }
 
-        // Menghitung Total Item Pesanan yang sudah dipesan dan terjual 
+        // Menghitung total item pesanan yang sudah terjual
         System.out.println("\nTotal porsi terjual per menu:");
         for (Map.Entry<String, Integer> entry : terjual.entrySet()) {
             System.out.println(" " + entry.getKey() + " : " + entry.getValue() + " porsi");
         }
         garis();
-        
+
         // 13. File I/O, Stream, Serialization & Deserialization
         ArrayList<Pesanan> dataPesanan = new ArrayList<>();
         dataPesanan.add(pesanan1);
@@ -464,12 +508,12 @@ public class KedaiKopiFerdi {
             System.out.println("Gagal memuat objek: " + e.getMessage());
         }
         garis();
-    } // Method main()
-    
+    } // Method demoConsole()
+
     private static String formatRupiah(double angka) {
         return Menu.formatRupiah(angka);
     }
-    
+
     private static void judul(String teks) {
         System.out.println("\n===== " + teks + " =====");
     }
@@ -488,4 +532,277 @@ public class KedaiKopiFerdi {
         }
         System.out.println("Total jenis item: " + pesanan.getDaftarItemPesanan().size() + " item");
     }
-} // class kedaikopiferdi
+
+    
+    // BAGIAN JAVAFX (GUI)
+    
+    
+    // Data pesanan yang sedang dibuat di GUI
+    private Pesanan fxPesananAktif;
+    private int fxNomorTransaksi = 1;
+    private final ObservableList<ItemPesanan> fxItemKeranjang = FXCollections.observableArrayList();
+
+    // Controls yang diakses dari banyak method
+    private ListView<Menu> fxListMenu;
+    private ListView<ItemPesanan> fxListKeranjang;
+    private Spinner<Integer> fxJumlah;
+    private TextField fxNama, fxEmail, fxCatatan, fxUang;
+    private ComboBox<String> fxMetode;
+    private Label fxTotal;
+    private TextArea fxStruk;
+
+    // ===== STAGE: jendela utama =====
+    @Override
+    public void start(Stage stage) {
+
+        // ===== LAYOUT utama: BorderPane (atas, kiri, tengah, kanan) =====
+        BorderPane root = new BorderPane();
+        root.setPadding(new Insets(12));
+        root.setTop(buatHeaderFX());
+        root.setLeft(buatPanelMenuFX());
+        root.setCenter(buatPanelKeranjangFX());
+        root.setRight(buatPanelPembayaranFX());
+
+        // ===== SCENE: isi jendela =====
+        Scene scene = new Scene(root, 1050, 580);
+
+        stage.setTitle("Kedai Kopi Ferdi");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // ===== Header: HBox berisi Label =====
+    private HBox buatHeaderFX() {
+        Label judulApp = new Label("KEDAI KOPI FERDI");
+        judulApp.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+        Label sub = new Label("Sistem Informasi Pemesanan Coffee Shop");
+
+        HBox header = new HBox(12, judulApp, sub);
+        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(0, 0, 10, 0));
+        return header;
+    }
+
+    // ===== Panel kiri: data pelanggan, pilih menu, jumlah =====
+    private VBox buatPanelMenuFX() {
+        fxNama = new TextField();
+        fxNama.setPromptText("Nama pelanggan");
+        fxEmail = new TextField();
+        fxEmail.setPromptText("Email pelanggan");
+
+        fxListMenu = new ListView<>(buatDaftarMenuFX());
+        fxListMenu.setPrefHeight(230);
+        fxListMenu.setCellFactory(lv -> new ListCell<Menu>() {
+            @Override
+            protected void updateItem(Menu m, boolean kosong) {
+                super.updateItem(m, kosong);
+                setText(kosong || m == null ? null
+                        : m.getNamaMenu() + "  -  " + formatRupiah(m.hitungHarga()));
+            }
+        });
+
+        fxJumlah = new Spinner<>(1, 20, 1);
+        fxJumlah.setEditable(true);
+        fxCatatan = new TextField();
+        fxCatatan.setPromptText("contoh: less sugar");
+
+        GridPane form = new GridPane();
+        form.setHgap(8);
+        form.setVgap(8);
+        form.add(new Label("Jumlah"), 0, 0);
+        form.add(fxJumlah, 1, 0);
+        form.add(new Label("Catatan"), 0, 1);
+        form.add(fxCatatan, 1, 1);
+
+        Button btnTambah = new Button("Tambah ke Keranjang");
+        btnTambah.setMaxWidth(Double.MAX_VALUE);
+        btnTambah.setOnAction(e -> tambahItemFX());
+
+        VBox panel = new VBox(8,
+                new Label("Data Pelanggan"), fxNama, fxEmail,
+                new Label("Pilih Menu"), fxListMenu, form, btnTambah);
+        panel.setPrefWidth(320);
+        panel.setPadding(new Insets(0, 12, 0, 0));
+        return panel;
+    }
+
+    // ===== Panel tengah: keranjang =====
+    private VBox buatPanelKeranjangFX() {
+        fxListKeranjang = new ListView<>(fxItemKeranjang);
+
+        Button btnHapus = new Button("Hapus Item Terpilih");
+        btnHapus.setOnAction(e -> hapusItemFX());
+
+        fxTotal = new Label("Total: Rp0");
+        fxTotal.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+
+        VBox panel = new VBox(8, new Label("Keranjang"), fxListKeranjang, btnHapus, fxTotal);
+        VBox.setVgrow(fxListKeranjang, Priority.ALWAYS);
+        return panel;
+    }
+
+    // ===== Panel kanan: pembayaran =====
+    private VBox buatPanelPembayaranFX() {
+        fxMetode = new ComboBox<>(FXCollections.observableArrayList("Tunai", "QRIS"));
+        fxMetode.setValue("Tunai");
+        fxMetode.setMaxWidth(Double.MAX_VALUE);
+
+        fxUang = new TextField();
+        fxUang.setPromptText("Masukkan Nominal Uang diterima");
+
+        Button btnBayar = new Button("Bayar");
+        btnBayar.setMaxWidth(Double.MAX_VALUE);
+        btnBayar.setOnAction(e -> bayarFX());
+
+        Button btnBatal = new Button("Batalkan Pesanan");
+        btnBatal.setMaxWidth(Double.MAX_VALUE);
+        btnBatal.setOnAction(e -> resetPesananFX());
+
+        fxStruk = new TextArea();
+        fxStruk.setEditable(false);
+        fxStruk.setPrefRowCount(12);
+
+        VBox panel = new VBox(8,
+                new Label("Metode Pembayaran"), fxMetode, fxUang,
+                btnBayar, btnBatal, new Label("Struk"), fxStruk);
+        panel.setPrefWidth(300);
+        panel.setPadding(new Insets(0, 0, 0, 12));
+        return panel;
+    }
+
+    // ===== Data menu untuk GUI (objek dari class yang sudah ada) =====
+    private ObservableList<Menu> buatDaftarMenuFX() {
+        ObservableList<Menu> daftar = FXCollections.observableArrayList();
+        daftar.add(new Minuman("M001", "Latte", 18000, "Espresso dengan susu", "Large", "Dingin"));
+        daftar.add(new Minuman("M002", "Cappuccino", 22000, "Espresso dengan foam susu", "Normal", "Panas"));
+        daftar.add(new Minuman("M003", "Americano", 15000, "Espresso dengan air panas", "Large", "Dingin"));
+        daftar.add(new Minuman("M004", "Air Mineral", 10000, "Air mineral", "Normal", "Dingin"));
+        daftar.add(new Minuman("M005", "Matcha Latte", 24000, "Teh matcha dengan susu creamy", "Large", "Dingin"));
+        daftar.add(new Minuman("M006", "Chocolate", 20000, "Minuman coklat hangat yang lezat", "Normal", "Panas"));
+        daftar.add(new Minuman("M007", "Mont Blanc", 28000, "Minuman kopi dengan perpaduan espresso dan cream chestnut yang lembut", "Normal", "Dingin"));
+        daftar.add(new Makanan("F001", "Sandwich Telur", 20000, "Roti isi telur dan sayuran"));
+        daftar.add(new Makanan("F002", "Nasi Goreng Ayam", 28000, "Nasi goreng dengan ayam"));
+        daftar.add(new Makanan("F003", "Ayam Karage", 26000, "Ayam goreng tepung renyah"));
+        daftar.add(new Makanan("F004", "Chicken Katsu", 30000, "Ayam katsu dengan nasi dan saus"));
+        daftar.add(new Snack("S001", "Mix Platter", 32000, "Beragam camilan"));
+        daftar.add(new Snack("S002", "Pisang Goreng Coklat", 15000, "Pisang goreng topping coklat"));
+        daftar.add(new Snack("S003", "Cheese Cake", 28000, "Cheesecake lembut dan creamy"));
+        daftar.add(new Snack("S004", "French Fries", 16000, "Kentang goreng renyah dengan bumbu"));
+        return daftar;
+    }
+
+    // ===== Aksi: tambah item ke keranjang =====
+    private void tambahItemFX() {
+        Menu menu = fxListMenu.getSelectionModel().getSelectedItem();
+        if (menu == null) {
+            peringatanFX("Pilih menu terlebih dahulu!");
+            return;
+        }
+        String nama = fxNama.getText().trim();
+        if (nama.isEmpty()) {
+            peringatanFX("Nama pelanggan wajib diisi!");
+            return;
+        }
+
+        try {
+            if (fxPesananAktif == null) {
+                String no = String.format("%03d", fxNomorTransaksi);
+                Pelanggan pelanggan = new Pelanggan("C" + no, nama, fxEmail.getText().trim());
+                fxPesananAktif = pelanggan.buatPesanan("OR" + no, LocalDate.now().toString());
+            }
+            ItemPesanan item = new ItemPesanan(menu, fxJumlah.getValue(), fxCatatan.getText().trim());
+            fxPesananAktif.tambahItem(item);
+            fxItemKeranjang.add(item);
+            fxCatatan.clear();
+            perbaruiTotalFX();
+        } catch (IllegalArgumentException ex) {
+            peringatanFX(ex.getMessage());   // exception dari ItemPesanan ditampilkan lewat Alert
+        }
+    }
+
+    // ===== Aksi: hapus item =====
+    private void hapusItemFX() {
+        ItemPesanan dipilih = fxListKeranjang.getSelectionModel().getSelectedItem();
+        if (dipilih != null && fxPesananAktif != null) {
+            fxPesananAktif.hapusItem(dipilih);
+            fxItemKeranjang.remove(dipilih);
+            perbaruiTotalFX();
+        }
+    }
+
+    // ===== Aksi: bayar =====
+    private void bayarFX() {
+        if (fxPesananAktif == null || fxItemKeranjang.isEmpty()) {
+            peringatanFX("Keranjang masih kosong!");
+            return;
+        }
+        try {
+            String no = String.format("%03d", fxNomorTransaksi);
+            Pembayaran pembayaranFX;
+
+            if ("Tunai".equals(fxMetode.getValue())) {
+                double uang = Double.parseDouble(fxUang.getText().trim());
+                pembayaranFX = new PembayaranTunai("P" + no, fxPesananAktif, uang);
+            } else {
+                pembayaranFX = new PembayaranQRIS("P" + no, fxPesananAktif, "QR" + System.currentTimeMillis());
+            }
+
+            // Polymorphism: prosesPembayaran() berbeda sesuai tipe pembayaran
+            if (pembayaranFX.prosesPembayaran(pembayaranFX.getTotalBayar())) {
+                fxPesananAktif.updateStatus("selesai");
+                fxStruk.setText(buatStrukFX(pembayaranFX));
+                fxNomorTransaksi++;
+                bersihkanFormFX();
+            } else {
+                peringatanFX("Uang tidak cukup!");
+            }
+        } catch (NumberFormatException ex) {
+            peringatanFX("Uang diterima harus berupa angka!");
+        } catch (IllegalStateException | IllegalArgumentException ex) {
+            peringatanFX(ex.getMessage());
+        }
+    }
+
+    private String buatStrukFX(Pembayaran pembayaranFX) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== STRUK KEDAI KOPI FERDI ===\n");
+        sb.append("Pelanggan : ").append(fxPesananAktif.getPelanggan().getNama()).append("\n");
+        sb.append("ID Pesanan: ").append(fxPesananAktif.getIdPesanan()).append("\n");
+        sb.append("Tanggal   : ").append(fxPesananAktif.getTanggal()).append("\n");
+        sb.append("------------------------------\n");
+        for (ItemPesanan item : fxPesananAktif.getDaftarItemPesanan()) {
+            sb.append(item).append("\n");
+        }
+        sb.append("------------------------------\n");
+        sb.append("Total     : ").append(formatRupiah(pembayaranFX.getTotalBayar())).append("\n");
+        sb.append("Metode    : ").append(pembayaranFX.getMetode()).append("\n");
+        sb.append("Status    : ").append(fxPesananAktif.getStatus()).append("\n");
+        return sb.toString();
+    }
+
+    private void perbaruiTotalFX() {
+        double total = (fxPesananAktif == null) ? 0 : fxPesananAktif.hitungTotal();
+        fxTotal.setText("Total: " + formatRupiah(total));
+    }
+
+    private void bersihkanFormFX() {
+        fxPesananAktif = null;
+        fxItemKeranjang.clear();
+        fxUang.clear();
+        perbaruiTotalFX();
+    }
+
+    private void resetPesananFX() {
+        bersihkanFormFX();
+        fxStruk.clear();
+    }
+
+    private void peringatanFX(String pesan) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Peringatan");
+        alert.setHeaderText(null);
+        alert.setContentText(pesan);
+        alert.showAndWait();
+    }
+
+} // class KedaiKopiFerdi
