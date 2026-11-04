@@ -8,6 +8,8 @@ package com.mycompany.kedaikopiferdi.Model;
  *
  * @author ASUS
  */
+
+// Menambahkan ArrayList pada class pelanggan
 import java.util.ArrayList;
 import java.util.List;
 /*
@@ -19,6 +21,7 @@ public class Pelanggan {
     private String idPelanggan;
     private String nama;
     private String email;
+    // Field Arraylist
     private List<Pesanan> riwayatPesanan;
 
     // Constructor

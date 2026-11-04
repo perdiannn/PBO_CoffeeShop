@@ -8,6 +8,8 @@ package com.mycompany.kedaikopiferdi.Model;
  *
  * @author ASUS
  */
+
+// Menambahkan ArrayList pada class pesanan
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +22,7 @@ public class Pesanan {
     private String idPesanan;
     private String tanggal;
     private Pelanggan pelanggan;
+    // Field Array List
     private List<ItemPesanan> daftarItemPesanan;
     private String status; // diproses / selesai / diambil
 

@@ -7,6 +7,11 @@ package com.mycompany.kedaikopiferdi;
 import com.mycompany.kedaikopiferdi.Model.*;
 import com.mycompany.kedaikopiferdi.Payment.*;
 
+// Menambahkan Method Baru
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Main class - KedaiKopiFerdi
  * Berisi instantiation object dari seluruh class yang sudah dibuat.
@@ -137,7 +142,7 @@ public class KedaiKopiFerdi {
 
         // 6. Pembayaran tunai (Pembayaran = parent dari PembayaranTunai/QRIS)
         judul("PEMBAYARAN TUNAI");
-        Pembayaran pembayaran = new PembayaranTunai("P001", pesanan1, 120000);
+        Pembayaran pembayaran = new PembayaranTunai("P001", pesanan1, 112000);
 
         System.out.println("ID Pembayaran : " + pembayaran.getIdPembayaran());
         System.out.println("Metode        : " + pembayaran.getMetode());
@@ -293,6 +298,82 @@ public class KedaiKopiFerdi {
                 garis();
             }
         }
+        
+        // 12. Collection Framework: ArrayList & HashMap
+        judul("COLLECTION: ARRAYLIST");
+
+        // ArrayList: daftar berurutan, ukuran bisa bertambah/berkurang
+        ArrayList<Menu> listMenu = new ArrayList<>();
+        listMenu.add(latte);
+        listMenu.add(airmineral);
+        listMenu.add(sandwich);
+        listMenu.add(pisangGoreng);
+        System.out.println("Jumlah menu awal   : " + listMenu.size());
+        System.out.println("Menu pertama       : " + listMenu.get(0).getNamaMenu());
+
+        listMenu.add(mixplatter);                 // tambah data
+        listMenu.remove(sandwich);                // hapus data
+        System.out.println("Setelah add/remove : " + listMenu.size() + " menu");
+        System.out.println("Ada Latte?         : " + listMenu.contains(latte));
+        System.out.println("Ada Air Mineral?   : " + listMenu.contains(airmineral));
+
+        System.out.println("\nIsi listMenu:");
+        int noList = 1;
+        for (Menu m : listMenu) {
+            System.out.println(" " + noList + ". " + m.getNamaMenu() + " - " + formatRupiah(m.hitungHarga()));
+            noList++;
+        }
+
+        // ArrayList di dalam class Pesanan (daftarItemPesanan)
+        System.out.println("\nItem di pesanan " + pesanan3.getIdPesanan() + " : "
+                + pesanan3.getDaftarItemPesanan().size() + " item");
+        garis();
+
+        judul("COLLECTION: HASHMAP");
+
+        // HashMap: pasangan key-value, key harus unik. Key = idMenu, Value = objek Menu
+        HashMap<String, Menu> katalogMenu = new HashMap<>();
+        for (Menu m : semuaMenu) {
+            katalogMenu.put(m.getIdMenu(), m);
+        }
+        System.out.println("Jumlah menu di katalog : " + katalogMenu.size());
+
+        // Cari data cepat lewat key
+        String idCari = "F002";
+        Menu hasilCari = katalogMenu.get(idCari);
+        if (hasilCari != null) {
+            System.out.println("Cari ID " + idCari + "         : " + hasilCari.getNamaMenu()
+                    + " (" + formatRupiah(hasilCari.hitungHarga()) + ")");
+        }
+        System.out.println("ID A001 ada?         : " + katalogMenu.containsKey("A001"));
+
+        // Hapus berdasarkan key
+        katalogMenu.remove("S002");
+        System.out.println("Setelah hapus S002   : " + katalogMenu.size() + " menu");
+
+        // Menampilkan seluruh isi HashMap
+        System.out.println("\nIsi katalogMenu:");
+        for (Map.Entry<String, Menu> entry : katalogMenu.entrySet()) {
+            System.out.println(" " + entry.getKey() + " -> " + entry.getValue().getNamaMenu());
+        }
+
+        // HashMap kedua: menghitung total porsi terjual per menu dari semua pesanan
+        HashMap<String, Integer> terjual = new HashMap<>();
+        Pesanan[] semuaPesanan = {pesanan1, pesanan2, pesanan3};
+
+        for (Pesanan ps : semuaPesanan) {
+            for (ItemPesanan item : ps.getDaftarItemPesanan()) {
+                String namaMenu = item.getMenu().getNamaMenu();
+                terjual.put(namaMenu, terjual.getOrDefault(namaMenu, 0) + item.getJumlah());
+            }
+        }
+
+        // Menghitung Total Item Pesanan yang sudah dipesan dan terjual 
+        System.out.println("\nTotal porsi terjual per menu:");
+        for (Map.Entry<String, Integer> entry : terjual.entrySet()) {
+            System.out.println(" " + entry.getKey() + " : " + entry.getValue() + " porsi");
+        }
+        garis();
     } // Method main()
     
     private static String formatRupiah(double angka) {
