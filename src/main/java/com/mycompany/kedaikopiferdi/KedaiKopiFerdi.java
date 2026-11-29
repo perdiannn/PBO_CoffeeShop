@@ -25,6 +25,7 @@ import java.time.LocalDate;
 
 // JavaFX
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -32,6 +33,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -548,7 +550,8 @@ public class KedaiKopiFerdi extends Application {
     private Spinner<Integer> fxJumlah;
     private TextField fxNama, fxEmail, fxCatatan, fxUang;
     private ComboBox<String> fxMetode;
-    private Label fxTotal;
+    private Label fxTotal, fxPesan;
+    private Button fxBtnHapus, fxBtnBayar;
     private TextArea fxStruk;
 
     // ===== STAGE: jendela utama =====
@@ -583,21 +586,34 @@ public class KedaiKopiFerdi extends Application {
         return header;
     }
 
-    // ===== Panel kiri: data pelanggan, pilih menu, jumlah =====
+    // ===== Panel kiri: FORM INPUT pelanggan + pilih menu =====
     private VBox buatPanelMenuFX() {
         fxNama = new TextField();
         fxNama.setPromptText("Nama pelanggan");
         fxEmail = new TextField();
         fxEmail.setPromptText("Email pelanggan");
 
+        // EVENT HANDLING: validasi real-time saat user mengetik
+        fxNama.textProperty().addListener((obs, lama, baru) ->
+            tandaiErrorFX(fxNama, !baru.trim().isEmpty() && !namaValid(baru.trim())));
+        fxEmail.textProperty().addListener((obs, lama, baru) ->
+            tandaiErrorFX(fxEmail, !baru.trim().isEmpty() && !emailValid(baru.trim())));
+
         fxListMenu = new ListView<>(buatDaftarMenuFX());
-        fxListMenu.setPrefHeight(230);
+        fxListMenu.setPrefHeight(200);
         fxListMenu.setCellFactory(lv -> new ListCell<Menu>() {
             @Override
             protected void updateItem(Menu m, boolean kosong) {
                 super.updateItem(m, kosong);
                 setText(kosong || m == null ? null
                         : m.getNamaMenu() + "  -  " + formatRupiah(m.hitungHarga()));
+            }
+        });
+
+        // EVENT HANDLING: klik dua kali pada menu langsung menambah ke keranjang
+        fxListMenu.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2) {
+                tambahItemFX();
             }
         });
 
@@ -618,9 +634,14 @@ public class KedaiKopiFerdi extends Application {
         btnTambah.setMaxWidth(Double.MAX_VALUE);
         btnTambah.setOnAction(e -> tambahItemFX());
 
+        // Label untuk pesan validasi / informasi
+        fxPesan = new Label();
+        fxPesan.setWrapText(true);
+
         VBox panel = new VBox(8,
-                new Label("Data Pelanggan"), fxNama, fxEmail,
-                new Label("Pilih Menu"), fxListMenu, form, btnTambah);
+            new Label("Data Pelanggan"), fxNama, fxEmail,
+            new Label("Pilih Menu (klik 2x untuk menambah)"), fxListMenu,
+            form, btnTambah, fxPesan);
         panel.setPrefWidth(320);
         panel.setPadding(new Insets(0, 12, 0, 0));
         return panel;
@@ -630,13 +651,18 @@ public class KedaiKopiFerdi extends Application {
     private VBox buatPanelKeranjangFX() {
         fxListKeranjang = new ListView<>(fxItemKeranjang);
 
-        Button btnHapus = new Button("Hapus Item Terpilih");
-        btnHapus.setOnAction(e -> hapusItemFX());
+        fxBtnHapus = new Button("Hapus Item Terpilih");
+        fxBtnHapus.setDisable(true);   // aktif hanya jika ada item yang dipilih
+        fxBtnHapus.setOnAction(e -> hapusItemFX());
+
+        // EVENT HANDLING: tombol Hapus aktif/nonaktif mengikuti item yang dipilih
+        fxListKeranjang.getSelectionModel().selectedItemProperty().addListener(
+            (obs, lama, baru) -> fxBtnHapus.setDisable(baru == null));
 
         fxTotal = new Label("Total: Rp0");
         fxTotal.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
-        VBox panel = new VBox(8, new Label("Keranjang"), fxListKeranjang, btnHapus, fxTotal);
+        VBox panel = new VBox(8, new Label("Keranjang"), fxListKeranjang, fxBtnHapus, fxTotal);
         VBox.setVgrow(fxListKeranjang, Priority.ALWAYS);
         return panel;
     }
@@ -650,13 +676,46 @@ public class KedaiKopiFerdi extends Application {
         fxUang = new TextField();
         fxUang.setPromptText("Masukkan Nominal Uang diterima");
 
-        Button btnBayar = new Button("Bayar");
-        btnBayar.setMaxWidth(Double.MAX_VALUE);
-        btnBayar.setOnAction(e -> bayarFX());
+        // EVENT HANDLING: kolom uang hanya aktif untuk metode Tunai
+        fxMetode.setOnAction(e -> {
+            boolean tunai = "Tunai".equals(fxMetode.getValue());
+            fxUang.setDisable(!tunai);
+            if (!tunai) {
+                fxUang.clear();
+                tandaiErrorFX(fxUang, false);
+            }
+        });
+
+        // VALIDASI INPUT: kolom uang hanya menerima angka
+        fxUang.textProperty().addListener((obs, lama, baru) -> {
+            if (!baru.matches("\\d*")) {
+                fxUang.setText(lama);
+            } else {
+                tandaiErrorFX(fxUang, false);
+            }
+        });
+
+        // EVENT HANDLING: tekan Enter di kolom uang = klik Bayar
+        fxUang.setOnAction(e -> bayarFX());
+
+        fxBtnBayar = new Button("Bayar");
+        fxBtnBayar.setMaxWidth(Double.MAX_VALUE);
+        fxBtnBayar.setOnAction(e -> bayarFX());
+        // Tombol Bayar otomatis nonaktif selama keranjang kosong
+        fxBtnBayar.disableProperty().bind(Bindings.isEmpty(fxItemKeranjang));
 
         Button btnBatal = new Button("Batalkan Pesanan");
         btnBatal.setMaxWidth(Double.MAX_VALUE);
-        btnBatal.setOnAction(e -> resetPesananFX());
+        // EVENT HANDLING: dialog konfirmasi sebelum membatalkan
+        btnBatal.setOnAction(e -> {
+            Alert konfirmasi = new Alert(Alert.AlertType.CONFIRMATION,
+                "Yakin ingin membatalkan pesanan ini?", ButtonType.OK, ButtonType.CANCEL);
+            konfirmasi.setTitle("Konfirmasi");
+            konfirmasi.setHeaderText(null);
+            konfirmasi.showAndWait()
+                .filter(tombol -> tombol == ButtonType.OK)
+                .ifPresent(tombol -> resetPesananFX());
+        });
 
         fxStruk = new TextArea();
         fxStruk.setEditable(false);
@@ -664,7 +723,7 @@ public class KedaiKopiFerdi extends Application {
 
         VBox panel = new VBox(8,
                 new Label("Metode Pembayaran"), fxMetode, fxUang,
-                btnBayar, btnBatal, new Label("Struk"), fxStruk);
+                fxBtnBayar, btnBatal, new Label("Struk"), fxStruk);
         panel.setPrefWidth(300);
         panel.setPadding(new Insets(0, 0, 0, 12));
         return panel;
@@ -690,33 +749,84 @@ public class KedaiKopiFerdi extends Application {
         daftar.add(new Snack("S004", "French Fries", 16000, "Kentang goreng renyah dengan bumbu"));
         return daftar;
     }
+    
+        // ===== VALIDASI FORM INPUT =====
 
-    // ===== Aksi: tambah item ke keranjang =====
+    // Nama: minimal 2 karakter, hanya huruf dan spasi
+    private static boolean namaValid(String nama) {
+        return nama.matches("[A-Za-z ]{2,}");
+    }
+
+    // Email: format sederhana nama@domain.com
+    private static boolean emailValid(String email) {
+        return email.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$");
+    }
+
+    // Border merah pada kolom yang tidak valid
+    private void tandaiErrorFX(TextField tf, boolean error) {
+        tf.setStyle(error ? "-fx-border-color: red; -fx-border-width: 1.5;" : "");
+    }
+
+    // Pesan di bawah form: merah = error, hijau = berhasil
+    private void tampilkanPesanFX(String teks, boolean error) {
+        fxPesan.setText(teks);
+        fxPesan.setStyle("-fx-text-fill: " + (error ? "red" : "green") + ";");
+    }
+
+    // Validasi data pelanggan sebelum pesanan dibuat
+    private boolean validasiPelangganFX() {
+        String nama = fxNama.getText().trim();
+        String email = fxEmail.getText().trim();
+        boolean namaOk = namaValid(nama);
+        boolean emailOk = emailValid(email);
+
+        tandaiErrorFX(fxNama, !namaOk);
+        tandaiErrorFX(fxEmail, !emailOk);
+
+        if (!namaOk) {
+            tampilkanPesanFX("Nama minimal 2 huruf dan hanya boleh berisi huruf!", true);
+            return false;
+        }
+        if (!emailOk) {
+            tampilkanPesanFX("Format email tidak valid (contoh: nama@gmail.com)", true);
+            return false;
+        }
+        return true;
+    }
+
+        // ===== Aksi: tambah item ke keranjang =====
     private void tambahItemFX() {
-        Menu menu = fxListMenu.getSelectionModel().getSelectedItem();
-        if (menu == null) {
-            peringatanFX("Pilih menu terlebih dahulu!");
+        tampilkanPesanFX("", false);
+
+        // Data pelanggan hanya divalidasi saat pesanan pertama dibuat
+        if (fxPesananAktif == null && !validasiPelangganFX()) {
             return;
         }
-        String nama = fxNama.getText().trim();
-        if (nama.isEmpty()) {
-            peringatanFX("Nama pelanggan wajib diisi!");
+
+        Menu menu = fxListMenu.getSelectionModel().getSelectedItem();
+        if (menu == null) {
+            tampilkanPesanFX("Pilih menu terlebih dahulu!", true);
             return;
         }
 
         try {
             if (fxPesananAktif == null) {
                 String no = String.format("%03d", fxNomorTransaksi);
-                Pelanggan pelanggan = new Pelanggan("C" + no, nama, fxEmail.getText().trim());
+                Pelanggan pelanggan = new Pelanggan("C" + no, fxNama.getText().trim(), fxEmail.getText().trim());
                 fxPesananAktif = pelanggan.buatPesanan("OR" + no, LocalDate.now().toString());
+
+                // Data pelanggan dikunci selama pesanan berjalan
+                fxNama.setDisable(true);
+                fxEmail.setDisable(true);
             }
             ItemPesanan item = new ItemPesanan(menu, fxJumlah.getValue(), fxCatatan.getText().trim());
             fxPesananAktif.tambahItem(item);
             fxItemKeranjang.add(item);
             fxCatatan.clear();
             perbaruiTotalFX();
+            tampilkanPesanFX(item.getJumlah() + "x " + menu.getNamaMenu() + " ditambahkan", false);
         } catch (IllegalArgumentException ex) {
-            peringatanFX(ex.getMessage());   // exception dari ItemPesanan ditampilkan lewat Alert
+            tampilkanPesanFX(ex.getMessage(), true);   // exception dari ItemPesanan
         }
     }
 
@@ -727,6 +837,7 @@ public class KedaiKopiFerdi extends Application {
             fxPesananAktif.hapusItem(dipilih);
             fxItemKeranjang.remove(dipilih);
             perbaruiTotalFX();
+            tampilkanPesanFX("Item dihapus dari keranjang", false);
         }
     }
 
@@ -738,11 +849,25 @@ public class KedaiKopiFerdi extends Application {
         }
         try {
             String no = String.format("%03d", fxNomorTransaksi);
+            double total = fxPesananAktif.hitungTotal();
             Pembayaran pembayaranFX;
+            String info = "Pembayaran berhasil!";
 
             if ("Tunai".equals(fxMetode.getValue())) {
-                double uang = Double.parseDouble(fxUang.getText().trim());
+                String teksUang = fxUang.getText().trim();
+                if (teksUang.isEmpty()) {
+                    tandaiErrorFX(fxUang, true);
+                    peringatanFX("Masukkan uang yang diterima!");
+                    return;
+                }
+                double uang = Double.parseDouble(teksUang);
+                if (uang < total) {
+                    tandaiErrorFX(fxUang, true);
+                    peringatanFX("Uang kurang " + formatRupiah(total - uang) + " dari total tagihan.");
+                    return;
+                }
                 pembayaranFX = new PembayaranTunai("P" + no, fxPesananAktif, uang);
+                info = "Pembayaran berhasil! Kembalian " + formatRupiah(uang - total);
             } else {
                 pembayaranFX = new PembayaranQRIS("P" + no, fxPesananAktif, "QR" + System.currentTimeMillis());
             }
@@ -753,14 +878,35 @@ public class KedaiKopiFerdi extends Application {
                 fxStruk.setText(buatStrukFX(pembayaranFX));
                 fxNomorTransaksi++;
                 bersihkanFormFX();
+                tampilkanPesanFX(info, false);
             } else {
-                peringatanFX("Uang tidak cukup!");
+                peringatanFX("Pembayaran gagal diproses!");
             }
         } catch (NumberFormatException ex) {
+            tandaiErrorFX(fxUang, true);
             peringatanFX("Uang diterima harus berupa angka!");
         } catch (IllegalStateException | IllegalArgumentException ex) {
             peringatanFX(ex.getMessage());
         }
+    }
+
+    // Mengembalikan form ke kondisi awal untuk pelanggan berikutnya
+    private void bersihkanFormFX() {
+        fxPesananAktif = null;
+        fxItemKeranjang.clear();
+        fxUang.clear();
+        fxNama.clear();
+        fxEmail.clear();
+        fxNama.setDisable(false);
+        fxEmail.setDisable(false);
+        tandaiErrorFX(fxUang, false);
+        perbaruiTotalFX();
+    }
+
+    private void resetPesananFX() {
+        bersihkanFormFX();
+        fxStruk.clear();
+        tampilkanPesanFX("Pesanan dibatalkan", false);
     }
 
     private String buatStrukFX(Pembayaran pembayaranFX) {
@@ -785,17 +931,17 @@ public class KedaiKopiFerdi extends Application {
         fxTotal.setText("Total: " + formatRupiah(total));
     }
 
-    private void bersihkanFormFX() {
-        fxPesananAktif = null;
-        fxItemKeranjang.clear();
-        fxUang.clear();
-        perbaruiTotalFX();
-    }
-
-    private void resetPesananFX() {
-        bersihkanFormFX();
-        fxStruk.clear();
-    }
+//    private void bersihkanFormFX() {
+//        fxPesananAktif = null;
+//        fxItemKeranjang.clear();
+//        fxUang.clear();
+//        perbaruiTotalFX();
+//    }
+//
+//    private void resetPesananFX() {
+//        bersihkanFormFX();
+//        fxStruk.clear();
+//    }
 
     private void peringatanFX(String pesan) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
