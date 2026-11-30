@@ -134,7 +134,7 @@ public class KedaiKopiController {
     //                          AKSI (HANDLER)
     // =====================================================================
 
-    // ----- Simpan data pelanggan sementara -----
+    // ----- Simpan data pelanggan -----
     private void simpanDataPelanggan() {
         if (pesananAktif != null) {
             view.setStatusError("Data pelanggan tidak dapat diubah selama pesanan berlangsung.");
@@ -153,7 +153,7 @@ public class KedaiKopiController {
         view.tandaiError(view.getEmailField(), !emailOk);
 
         if (!namaOk) {
-            view.setStatusError("Nama minimal 2 karakter dan hanya boleh berisi huruf serta spasi.");
+            view.setStatusError("Masukkan Nama dan Email terlebih dahulu sebelum disimpan.");
             return;
         }
         if (!emailOk) {
@@ -165,7 +165,7 @@ public class KedaiKopiController {
         pelangganTersimpan = new Pelanggan("C" + no, nama, email);
         view.kunciDataPelanggan(true);
         view.aturTombolPelanggan(true, false);
-        view.setStatusSukses("Data pelanggan berhasil disimpan sementara.");
+        view.setStatusSukses("Data pelanggan berhasil disimpan.");
     }
 
     // ----- Reset form sebelum data disimpan -----

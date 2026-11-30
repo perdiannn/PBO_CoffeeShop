@@ -228,7 +228,7 @@ public class KedaiKopiView {
 
         Label petunjuk = new Label("Klik dua kali pada menu untuk menambahkannya ke keranjang.");
         petunjuk.setWrapText(true);
-        petunjuk.setStyle("-fx-text-fill: " + TEKS_REDUP + "; -fx-font-size: 12px;");
+        petunjuk.setStyle("-fx-text-fill: " + TEKS_REDUP + "; -fx-font-size: 10px;");
 
         gayaList(listMenu, m -> m.getNamaMenu() + "   -   " + Menu.formatRupiah(m.hitungHarga()));
         listMenu.setMinHeight(200);
