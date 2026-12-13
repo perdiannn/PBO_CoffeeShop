@@ -1,0 +1,23 @@
+LAPORAN PENJUALAN KEDAI KOPI FERDI
+==================================
+Total pendapatan  : Rp251.000
+Jumlah transaksi  : 3
+Total porsi       : 12
+
+Per metode pembayaran:
+   Tunai  -  Rp179.000
+   QRIS  -  Rp72.000
+Per kategori menu:
+   Minuman  -  Rp113.000
+   Makanan  -  Rp48.000
+   Snack  -  Rp90.000
+
+Menu terlaris:
+   1. French Fries - 2 porsi
+   2. Latte - 2 porsi
+   3. Cappuccino - 2 porsi
+   4. Pisang Goreng Coklat - 2 porsi
+   5. Cheese Cake - 1 porsi
+   6. Sandwich Telur - 1 porsi
+   7. Nasi Goreng Ayam - 1 porsi
+   8. Matcha Latte - 1 porsi

@@ -4,6 +4,8 @@
 
 package com.mycompany.kedaikopiferdi;
 
+import com.mycompany.kedaikopiferdi.Controller.KedaiKopiController;
+import com.mycompany.kedaikopiferdi.View.KedaiKopiView;
 import com.mycompany.kedaikopiferdi.Model.*;
 import com.mycompany.kedaikopiferdi.Model.Menu;
 import com.mycompany.kedaikopiferdi.Payment.*;
@@ -45,8 +47,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import com.mycompany.kedaikopiferdi.Controller.KedaiKopiController;
-import com.mycompany.kedaikopiferdi.View.KedaiKopiView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -539,12 +539,14 @@ public class KedaiKopiFerdi extends Application {
         KedaiKopiView view = new KedaiKopiView();           // View: tampilan
         controller = new KedaiKopiController(view);          // Controller: menghubungkan View dan Model
 
-        Scene scene = new Scene(view.getRoot(), 1200, 760);
+        Scene scene = new Scene(view.getRoot(), 1280, 780);
         stage.setTitle("Kedai Kopi Ferdi");
-        stage.setMinWidth(1000);
-        stage.setMinHeight(650);
+        stage.setMinWidth(1100);
+        stage.setMinHeight(700);
         stage.setScene(scene);
         stage.show();
+        
+        view.setStatusInfo("Selamat datang di Kedai Kopi Ferdi.");
     }
 
 } // class KedaiKopiFerdi
